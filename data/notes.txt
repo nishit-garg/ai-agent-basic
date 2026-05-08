@@ -1,0 +1,3 @@
+I am a backend engineer working with Scala and Databricks.
+I have experience with Spark, AWS, and distributed systems.
+I am learning AI agents and Python.
