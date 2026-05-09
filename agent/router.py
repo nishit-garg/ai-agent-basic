@@ -2,7 +2,7 @@ from agent.constants import DESCRIPTION
 from agent.enums import ToolType
 from agent.tools_registry import TOOLS
 
-def choose_tool(query, llm_func):
+def choose_tool(query, router_llm):
     prompt = f"""
     You are an AI router.
     
@@ -22,8 +22,8 @@ def choose_tool(query, llm_func):
     - rag
     """
 
-    response = llm_func(prompt)
-    response =  response.strip()
+    response = router_llm(prompt).strip()
+    print(f"\n[Router response: {response}]")
     if response==ToolType.CALCULATOR.value:
         return ToolType.CALCULATOR
 

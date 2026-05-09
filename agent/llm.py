@@ -2,17 +2,25 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
-
-from agent.constants import MODEL_NAME
+from agent.constants import MODEL_NAME, ROLE, USER
 
 load_dotenv(verbose=True)
-def get_llm_response(prompt: str) -> str:
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+def router_llm(prompt:str):
     response = client.chat.completions.create(
         model=MODEL_NAME,
-        messages=[{"role":"user", "content":prompt}]
+        messages=[{ROLE: USER, "content": prompt}],
     )
-    print(response)
+    return response.choices[0].message.content
+
+
+def chat_llm(messages) -> str:
+    response = client.chat.completions.create(
+        model=MODEL_NAME,
+        messages=messages
+    )
+    #print(response)
     usage = response.usage
     print(f"Prompt Tokens : {usage.prompt_tokens}")
     print(f"Output Tokens : {usage.completion_tokens}")
