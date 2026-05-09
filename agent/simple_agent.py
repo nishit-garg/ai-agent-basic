@@ -1,4 +1,4 @@
-from agent.tools import calculator_tool
+from agent.tools.calculator_tool import calculator_tool
 
 
 def decide_and_answer(query, rag_func, db, llm_func):
