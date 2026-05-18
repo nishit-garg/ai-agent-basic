@@ -1,4 +1,4 @@
-from agent.constants import DESCRIPTION
+from agent.constants import DESCRIPTION, PARAMETERS
 from agent.router_response_parser import parse_router_response
 from agent.tools_registry import TOOLS
 
@@ -8,6 +8,7 @@ def build_tools_prompt():
         tool_info = f"""
         {index}. {tool_type.value}
         Description: {metadata[DESCRIPTION]}
+        Parameters: {metadata[PARAMETERS]}
         """
         tools_text.append(tool_info)
         return "\n".join(tools_text)
